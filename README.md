@@ -52,15 +52,32 @@ Las mismas herramientas sirven para fenómenos muy distintos: epidemias (modelo 
 
 **Retrato fase.** En vez de graficar cada variable contra el tiempo, se grafica una variable contra otra. Las flechas del **campo vectorial** muestran hacia dónde se mueve el sistema desde cada punto, y las **ceroclinas** (curvas donde una de las derivadas vale cero) ayudan a localizar los puntos fijos.
 
-**Linealización.** Cerca de un punto fijo, un sistema no lineal se comporta como su aproximación lineal, $\dot{\mathbf x} \approx J\,\mathbf x$. Los valores propios de $J$ clasifican el punto fijo como nodo, foco (espiral), punto silla o centro.
-
 <p align="center"><img src="figuras/telarana.png" width="95%"><br>
 <em>Diagrama de telaraña del mapa logístico: el mismo modelo converge, oscila o se vuelve caótico según el parámetro R (notebook 02).</em></p>
 
+**Linealización.** Cerca de un punto fijo, un sistema no lineal se comporta como su aproximación lineal, $\dot{\mathbf x} \approx J\,\mathbf x$. Los valores propios de $J$ clasifican el punto fijo como nodo, foco (espiral), punto silla o centro. En 2D basta con la traza $\tau$ y el determinante $\Delta$ de $J$:
+
+| | Valores propios | Tipo |
+|---|---|---|
+| $\Delta < 0$ | reales, de signo opuesto | **silla** (siempre inestable) |
+| $\Delta > 0,\ \tau^2 > 4\Delta$ | reales, del mismo signo | **nodo** (estable si $\tau < 0$) |
+| $\Delta > 0,\ \tau^2 < 4\Delta$ | complejos | **foco** (estable si $\tau < 0$) |
+| $\Delta > 0,\ \tau = 0$ | imaginarios puros | **centro** |
+
+<p align="center"><img src="figuras/retratos_fase_2d.png" width="100%"><br>
+<em>Retratos fase con campo vectorial (flechas), ceroclinas (azul y naranja) y trayectorias (rojo) para los cuatro tipos de punto fijo, en el modelo de Romeo y Julieta (notebook 08).</em></p>
+
+**Ciclo límite.** Una órbita cerrada y aislada que atrae (o repele) a las trayectorias vecinas: el sistema oscila con una amplitud y un periodo propios, sin importar dónde empezó. Es el origen de ritmos biológicos como el latido del corazón o el disparo repetitivo de una neurona.
+
+<p align="center"><img src="figuras/potencial_accion.png" width="100%"><br>
+<em>Excitabilidad en FitzHugh-Nagumo: por debajo del umbral el voltaje regresa al reposo; por encima, la neurona dispara un potencial de acción completo (notebook 10).</em></p>
+
 **Bifurcación.** Un cambio cualitativo en la dinámica cuando un parámetro cruza un valor crítico: aparecen o desaparecen puntos fijos, o cambian su estabilidad. Cerca de una bifurcación el sistema puede mostrar **histéresis**: su estado depende de su historia.
 
-<p align="center"><img src="figuras/histeresis.png" width="60%"><br>
-<em>Histéresis en una bifurcación subcrítica: el sistema salta a valores distintos al subir el parámetro que al bajarlo (notebook 06).</em></p>
+<p align="center">
+<img src="figuras/histeresis.png" width="48%">
+<img src="figuras/bifurcacion_fhn.png" width="48%"><br>
+<em>Izquierda: histéresis en una bifurcación subcrítica, donde el sistema salta en valores distintos al subir y al bajar el parámetro (notebook 06). Derecha: bifurcación de Hopf en FitzHugh-Nagumo, donde al aumentar la corriente el reposo se desestabiliza y aparece un ciclo límite (notebook 10).</em></p>
 
 **Caos.** Comportamiento aperiódico y acotado de un sistema **determinista**, con **sensibilidad exponencial a las condiciones iniciales**: dos estados casi idénticos terminan siendo completamente distintos. Se mide con el **exponente de Lyapunov**; si es positivo, el sistema es caótico.
 
@@ -142,7 +159,8 @@ jupyter lab
 ```
 ├── 01_ … 11_*.ipynb   notebooks, en el orden de la ruta de aprendizaje
 ├── sdutils.py         funciones comunes: euler, rk4, iterar, telarana,
-│                      clasificar_punto_fijo, campo_vectorial
+│                      clasificar_punto_fijo, campo_vectorial, ceroclinas,
+│                      trayectorias, plano_traza_determinante
 ├── figuras/           imágenes usadas en este README
 └── requirements.txt   librerías necesarias
 ```
