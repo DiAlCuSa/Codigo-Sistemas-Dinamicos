@@ -36,7 +36,7 @@ La pregunta central no es "¿cuál es la fórmula de la solución?" (casi nunca 
 | El tiempo avanza | a saltos: generaciones, años, iteraciones | de forma continua |
 | Ejemplo | población de insectos por generación | voltaje de una membrana |
 | Punto fijo estable si | $\lvert f'(x^*)\rvert < 1$ | $f'(x^*) < 0$ |
-| Notebooks | 01, 02, 03 | 04 a 11 |
+| Notebooks | 01, 02, 03 | 04 a 11, 13 (el 12 trata ambos) |
 
 ### ¿Por qué importa?
 
@@ -84,6 +84,11 @@ Las mismas herramientas sirven para fenómenos muy distintos: epidemias (modelo 
 <p align="center"><img src="figuras/bifurcacion_logistico.png" width="85%"><br>
 <em>Ruta al caos por duplicación de periodo en el mapa logístico, y su exponente de Lyapunov (notebook 03).</em></p>
 
+**Atractor extraño.** En sistemas continuos, el caos necesita al menos tres dimensiones (teorema de Poincaré-Bendixson). Las trayectorias quedan en un objeto de geometría **fractal**, el atractor extraño, que se forma al **estirar y doblar** repetidamente el espacio fase. Aparece en modelos tan simples como el de Rössler y en reacciones químicas reales, como la de Belousov-Zhabotinsky.
+
+<p align="center"><img src="figuras/atractor_rossler.png" width="95%"><br>
+<em>Atractor de Rössler: la trayectoria gira de forma irregular sin repetirse nunca (notebook 13).</em></p>
+
 **Métodos numéricos.** Como casi nunca hay solución exacta, se aproxima con métodos como **Euler** (error $\sim h$) o **Runge-Kutta 4** (error $\sim h^4$), donde $h$ es el tamaño de paso.
 
 ---
@@ -128,6 +133,13 @@ Los notebooks están numerados en el orden sugerido. Cada uno sigue la misma est
 | 10 | [FitzHugh-Nagumo](10_FitzHughNagumo.ipynb) | Potenciales de acción, excitabilidad, ciclos límite | [Colab](https://colab.research.google.com/github/DiAlCuSa/Codigo-Sistemas-Dinamicos/blob/master/10_FitzHughNagumo.ipynb) · [Binder](https://mybinder.org/v2/gh/DiAlCuSa/Codigo-Sistemas-Dinamicos/master?labpath=10_FitzHughNagumo.ipynb) |
 | 11 | [Dinámica viral en 3D](11_DinamicaViral3D.ipynb) | Modelo célula-virus, superficies ceroclinas en 3D, número reproductivo básico | [Colab](https://colab.research.google.com/github/DiAlCuSa/Codigo-Sistemas-Dinamicos/blob/master/11_DinamicaViral3D.ipynb) · [Binder](https://mybinder.org/v2/gh/DiAlCuSa/Codigo-Sistemas-Dinamicos/master?labpath=11_DinamicaViral3D.ipynb) |
 
+### Parte 6 · Síntesis: bifurcaciones y caos
+
+| # | Notebook | Qué aprendes | Abrir |
+|---|---|---|---|
+| 12 | [Catálogo de bifurcaciones](12_CatalogoBifurcaciones.ipynb) | Idea unificadora por valores propios; duplicación de periodo, Neimark-Sacker, Hopf super y subcrítica, silla-nodo de ciclos, SNIC, homoclínica | [Colab](https://colab.research.google.com/github/DiAlCuSa/Codigo-Sistemas-Dinamicos/blob/master/12_CatalogoBifurcaciones.ipynb) · [Binder](https://mybinder.org/v2/gh/DiAlCuSa/Codigo-Sistemas-Dinamicos/master?labpath=12_CatalogoBifurcaciones.ipynb) |
+| 13 | [Atractores extraños](13_AtractoresExtranos.ipynb) | Poincaré-Bendixson, estirar y doblar, sistema de Rössler, caos químico (Belousov-Zhabotinsky, Willamowski-Rössler), reconstrucción por retardos | [Colab](https://colab.research.google.com/github/DiAlCuSa/Codigo-Sistemas-Dinamicos/blob/master/13_AtractoresExtranos.ipynb) · [Binder](https://mybinder.org/v2/gh/DiAlCuSa/Codigo-Sistemas-Dinamicos/master?labpath=13_AtractoresExtranos.ipynb) |
+
 ---
 
 ## Cómo usar los notebooks
@@ -157,7 +169,7 @@ jupyter lab
 ## Estructura del repositorio
 
 ```
-├── 01_ … 11_*.ipynb   notebooks, en el orden de la ruta de aprendizaje
+├── 01_ … 13_*.ipynb   notebooks, en el orden de la ruta de aprendizaje
 ├── sdutils.py         funciones comunes: euler, rk4, iterar, telarana,
 │                      clasificar_punto_fijo, campo_vectorial, ceroclinas,
 │                      trayectorias, plano_traza_determinante
