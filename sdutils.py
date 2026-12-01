@@ -6,6 +6,9 @@ Contiene:
 - iterar: iteración de mapas discretos x_{t+1} = f(x_t).
 - clasificar_punto_fijo: clasificación de un punto fijo 2D a partir de su Jacobiano.
 - campo_vectorial: dibuja el campo de direcciones (normalizado) de un sistema 2D.
+- ceroclinas: dibuja las curvas dx/dt = 0 y dy/dt = 0 de un sistema 2D.
+- trayectorias: integra y dibuja trayectorias en el plano fase.
+- plano_traza_determinante: mapa de clasificación de puntos fijos 2D.
 - telarana: diagrama de telaraña (cobweb) para mapas 1D.
 """
 
@@ -160,4 +163,76 @@ def campo_vectorial(f, xlim, ylim, n=20, ax=None, normalizar=True, **kwargs):
     ax.quiver(X, Y, U, V, **kwargs)
     ax.set_xlim(*xlim)
     ax.set_ylim(*ylim)
+    return ax
+
+
+def ceroclinas(f, xlim, ylim, ax=None, n=400, nombres=('$\\dot x = 0$', '$\\dot y = 0$')):
+    """Dibuja las ceroclinas de un sistema 2D: las curvas donde dx/dt = 0 y dy/dt = 0.
+
+    f(x, y) debe devolver (dx/dt, dy/dt) y aceptar arreglos. Funciona con cualquier
+    forma de ceroclina (rectas verticales, curvas, varias ramas) porque usa curvas de nivel.
+    """
+    if ax is None:
+        ax = plt.gca()
+    X, Y = np.meshgrid(np.linspace(*xlim, n), np.linspace(*ylim, n))
+    U, V = f(X, Y)
+    U = np.asarray(U, dtype=float) * np.ones_like(X)
+    V = np.asarray(V, dtype=float) * np.ones_like(X)
+    ax.contour(X, Y, U, levels=[0], colors='C0', linewidths=2)
+    ax.contour(X, Y, V, levels=[0], colors='C1', linewidths=2)
+    ax.plot([], [], 'C0', lw=2, label=nombres[0])
+    ax.plot([], [], 'C1', lw=2, label=nombres[1])
+    return ax
+
+
+def trayectorias(f, condiciones, t, ax=None, limite=None, **kwargs):
+    """Integra con RK4 y dibuja trayectorias de un sistema 2D autónomo.
+
+    f(x, y) devuelve (dx/dt, dy/dt); condiciones es una lista de puntos (x0, y0).
+    Si se da `limite`, la trayectoria se corta cuando |x| o |y| lo superan
+    (útil para sistemas inestables que crecen sin límite).
+    """
+    if ax is None:
+        ax = plt.gca()
+    g = lambda t_, s: np.array(f(s[0], s[1]), dtype=float)
+    kwargs.setdefault('color', 'C3')
+    kwargs.setdefault('lw', 1.2)
+    sols = []
+    with np.errstate(over='ignore', invalid='ignore'):
+        for x0 in condiciones:
+            sol = rk4(g, np.array(x0, dtype=float), t)
+            if limite is not None:
+                fuera = np.any(~np.isfinite(sol) | (np.abs(sol) > limite), axis=1)
+                if fuera.any():
+                    sol = sol[:np.argmax(fuera) + 1]
+            ax.plot(sol[:, 0], sol[:, 1], **kwargs)
+            ax.plot(sol[0, 0], sol[0, 1], 'o', color=kwargs['color'], ms=3)
+            sols.append(sol)
+    return sols
+
+
+def plano_traza_determinante(ax=None, puntos=(), lim=(-6, 6)):
+    """Dibuja el plano traza-determinante con las regiones de clasificación.
+
+    puntos: lista de tuplas (traza, determinante, etiqueta) para marcar sistemas concretos.
+    """
+    if ax is None:
+        ax = plt.gca()
+    tau = np.linspace(*lim, 400)
+    ax.plot(tau, tau**2 / 4, 'k', lw=1.5, label=r'$\Delta = \tau^2/4$')
+    ax.axhline(0, color='k', lw=1.5)
+    ax.plot([0, 0], [0, lim[1] ** 2 / 4], 'k--', lw=1)
+    top = lim[1] ** 2 / 4
+    ax.text(0, -top * 0.35, 'SILLAS', ha='center', fontsize=10)
+    ax.text(-lim[1] * 0.25, top * 0.55, 'focos\nestables', ha='center', fontsize=9)
+    ax.text(lim[1] * 0.25, top * 0.55, 'focos\ninestables', ha='center', fontsize=9)
+    ax.text(-lim[1] * 0.8, top * 0.12, 'nodos\nestables', ha='center', fontsize=9)
+    ax.text(lim[1] * 0.8, top * 0.12, 'nodos\ninestables', ha='center', fontsize=9)
+    ax.text(0.15, top * 0.9, 'centros', fontsize=8, rotation=90, va='top')
+    for i, (t_, d_, et) in enumerate(puntos):
+        ax.plot(t_, d_, 'o', ms=9, color=f'C{i % 10}', mec='k', label=et)
+    ax.set_xlim(*lim)
+    ax.set_ylim(-top * 0.6, top)
+    ax.set_xlabel(r'traza $\tau = \lambda_1 + \lambda_2$')
+    ax.set_ylabel(r'determinante $\Delta = \lambda_1 \lambda_2$')
     return ax
